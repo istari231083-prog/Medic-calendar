@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e1e2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Работа">
+<title>Рабочий календарь</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e1e2e'/><text x='50' y='68' font-size='55' text-anchor='middle'>📅</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  :root {
+    --bg: #1e1e2e;
+    --bg-card: #181825;
+    --bg-elem: #1e1e2e;
+    --bg-elem-hover: #313244;
+    --bg-input: #11111b;
+    --border: #45475a;
+    --border-soft: #313244;
+    --text: #cdd6f4;
+    --text-dim: #a6adc8;
+    --text-mute: #6c7086;
+    --accent: #89b4fa;
+    --weekend: #ef5350;
+    --btn-bg: #313244;
+    --btn-hover: #45475a;
+  }
+  [data-theme="light"] {
+    --bg: #f0f0f5;
+    --bg-card: #ffffff;
+    --bg-elem: #ffffff;
+    --bg-elem-hover: #e8e8f2;
+    --bg-input: #fafafd;
+    --border: #d0d0dd;
+    --border-soft: #e4e4ef;
+    --text: #1e1e2e;
+    --text-dim: #55555f;
+    --text-mute: #90909d;
+    --accent: #3d6fc4;
+    --weekend: #d32f2f;
+    --btn-bg: #e4e4ef;
+    --btn-hover: #d0d0dd;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { overscroll-behavior: none; overflow-x: hidden; max-width: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0;
+    padding: 16px;
+    padding-top: env(safe-area-inset-top, 16px);
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+    -webkit-user-select: none; user-select: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+  h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  button {
+    background: var(--btn-bg); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-family: inherit;
+  }
+  button:hover { background: var(--btn-hover); }
+  button:active { transform: scale(0.97); }
+  .month-label { font-size: 17px; font-weight: 600; min-width: 160px; text-align: center; }
+  .btn-today { font-weight: 600; }
+  .btn-today.on-current { border-color: #fab387; color: #fab387; }
+
+  .mode-section {
+    background: var(--bg-card); border-radius: 10px; padding: 10px 12px;
+    margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  .mode-label { font-size: 12px; color: var(--text-dim); font-weight: 600; margin-right: 2px; }
+  .btn-mode {
+    background: var(--bg-elem); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-mode .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .btn-mode:hover { transform: translateY(-1px); }
+  .btn-mode.active { box-shadow: 0 0 0 2px var(--text), 0 0 12px rgba(255,255,255,0.3); transform: scale(1.05); }
+
+  .mode-banner {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 10px; margin-bottom: 12px;
+    font-size: 13px; font-weight: 600; flex-wrap: wrap;
+    animation: banner-pulse 2s ease-in-out infinite;
+  }
+  @keyframes banner-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+  .mode-banner button {
+    margin-left: auto; background: transparent; border: 1px solid currentColor;
+    color: inherit; padding: 4px 10px; border-radius: 6px;
+    font-size: 11px; cursor: pointer; font-weight: 700;
+  }
+
+  .toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .toolbar button { font-size: 12px; padding: 6px 10px; }
+
+  body.mode-active .day:hover { transform: scale(1.03); box-shadow: 0 0 0 2px var(--accent); }
+  body.mode-active .day { cursor: crosshair; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 12px; padding: 12px;
+    background: var(--bg-card); border-radius: 10px; align-items: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+  .legend input[type="text"] {
+    background: var(--bg-elem); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 6px; width: 130px; font-size: 12px; font-family: inherit;
+  }
+  .legend input[type="color"] {
+    width: 26px; height: 26px; border: none; border-radius: 6px;
+    background: transparent; cursor: pointer; padding: 0;
+  }
+  .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; }
+  .weekday { text-align: center; padding: 6px; font-weight: 600; color: var(--text-dim); font-size: 12px; }
+  .weekday.weekend { color: var(--weekend); }
+  .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .day {
+    min-width: 0;
+    background: var(--bg-card); border: 1px solid var(--border-soft);
+    border-radius: 8px; min-height: 96px; padding: 22px 6px 6px 6px;
+    cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    position: relative; overflow: hidden; transition: transform 0.08s, box-shadow 0.15s;
+  }
+  .day:hover { border-color: var(--accent); }
+  .day:active { transform: scale(0.97); }
+  .day.other-month { opacity: 0.3; }
+  .day.today { border-color: #fab387; border-width: 2px; }
+  .day.has-note { border-left: 3px solid #f9e2af; }
+  .day.has-important { border-left: 3px solid #f38ba8; }
+  .day .num {
+    position: absolute; top: 4px; left: 8px;
+    font-weight: 700; font-size: 14px;
+  }
+  .day.weekend .num { color: var(--weekend); }
+  .day .note-badge {
+    position: absolute; bottom: 4px; right: 6px;
+    font-size: 14px; line-height: 1;
+  }
+  .day .note-badge.important { animation: star-pulse 1.5s ease-in-out infinite; }
+  @keyframes star-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  .day .cont-badge {
+    position: absolute; top: 4px; right: 4px;
+    background: #f9e2af; color: #11111b; font-size: 8px;
+    padding: 1px 4px; border-radius: 4px; font-weight: 700; white-space: nowrap;
+  }
+  .shift-row {
+    border-left: 3px solid var(--border);
+    padding-left: 4px; margin-top: 2px; font-size: 10px;
+    line-height: 1.25; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .shift-row .shift-name { font-weight: 700; }
+  .shift-row .shift-time { color: var(--text-dim); font-size: 9px; margin-left: 2px; }
+
+  .summary { margin-top: 16px; background: var(--bg-card); border-radius: 12px; padding: 16px; }
+  .summary h3 { margin: 0 0 12px; font-size: 15px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+  .summary-card {
+    background: var(--bg-elem); border-radius: 10px;
+    padding: 10px 12px; border-left: 4px solid var(--border);
+  }
+  .summary-card .label { font-size: 11px; color: var(--text-dim); }
+  .summary-card .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .summary-card .value.money { color: #a6e3a1; font-size: 14px; }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75); z-index: 100;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; width: 100%; max-width: 420px;
+    max-height: 90vh; overflow-y: auto; color: var(--text);
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 16px; }
+  .modal label { display: block; margin-top: 8px; margin-bottom: 4px; font-size: 12px; color: var(--text-dim); }
+  .modal select, .modal input[type="time"], .modal input[type="number"], .modal textarea {
+    width: 100%; padding: 10px; background: var(--bg-input); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+    font-family: inherit; resize: vertical;
+  }
+  .modal textarea { min-height: 60px; }
+  .modal .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal .preview {
+    margin-top: 10px; padding: 8px 12px; background: var(--bg-card);
+    border-radius: 8px; font-size: 13px; min-height: 34px; color: var(--text-mute);
+  }
+  .modal-actions { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+  .modal-actions button { flex: 1; min-width: 80px; }
+  .shift-form {
+    background: var(--bg-card); border-radius: 10px; padding: 12px;
+    margin-bottom: 8px; border: 1px solid var(--border-soft);
+  }
+  .shift-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 6px; font-size: 12px; color: var(--text-dim); font-weight: 600;
+  }
+  .btn-remove-shift {
+    background: #f38ba8; color: #11111b; border: none;
+    width: 24px; height: 24px; border-radius: 6px;
+    cursor: pointer; font-weight: 700; font-size: 12px; padding: 0; line-height: 1;
+  }
+  .btn-add-shift {
+    width: 100%; background: transparent; color: var(--accent);
+    border: 1px dashed var(--accent); padding: 8px; border-radius: 8px;
+    cursor: pointer; font-size: 12px; margin-top: 4px; font-weight: 600;
+  }
+  .btn-add-shift:hover { background: rgba(137,180,250,0.15); }
+
+  .important-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+  }
+  .important-box.active {
+    border-color: #f38ba8;
+    background: rgba(243,139,168,0.08);
+  }
+  .important-toggle {
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .important-toggle input[type="checkbox"] {
+    width: 18px; height: 18px; cursor: pointer;
+    accent-color: #f38ba8;
+  }
+  .reminder-select-row {
+    margin-top: 10px;
+    display: none;
+  }
+  .important-box.active .reminder-select-row { display: block; }
+
+  .btn-primary { background: var(--accent); color: #11111b; font-weight: 600; border: none; }
+  .btn-primary:hover { background: #b4befe; }
+  .btn-danger { background: #ef5350; color: #fff; font-weight: 600; border: none; }
+  .btn-danger:hover { background: #e57373; }
+  .btn-notes { background: #f9e2af; color: #11111b; font-weight: 600; border: none; }
+  .btn-notes:hover { background: #fce89d; }
+  .btn-calc { background: #a6e3a1; color: #11111b; font-weight: 600; border: none; }
+  .btn-calc:hover { background: #b4e8b0; }
+  .btn-theme { font-size: 16px; padding: 6px 10px; }
+  .btn-install { background: var(--accent); color: #11111b; font-weight: 600; border: none; display: none; }
+  .btn-install:hover { background: #b4befe; }
+  .btn-install.show { display: inline-block; }
+
+  .calc-modal { max-width: 480px; }
+  .calc-nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .calc-nav button { padding: 6px 12px; font-size: 14px; }
+  .calc-month-label { font-size: 15px; font-weight: 700; min-width: 140px; text-align: center; }
+  .calc-table { display: flex; flex-direction: column; gap: 8px; }
+  .calc-row { background: var(--bg-card); border-radius: 10px; padding: 12px; }
+  .calc-row-main {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; gap: 8px; flex-wrap: wrap;
+  }
+  .calc-job-name {
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .calc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .calc-shifts { font-size: 11px; color: var(--text-dim); font-weight: 400; }
+  .calc-hours { font-size: 15px; font-weight: 700; }
+  .calc-rate-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .calc-rate-row label { font-size: 11px; color: var(--text-dim); margin: 0; }
+  .calc-rate-row input {
+    width: 90px; padding: 8px; background: var(--bg-input); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit;
+  }
+  .calc-money { margin-left: auto; font-size: 15px; font-weight: 700; color: #a6e3a1; }
+  .btn-reset-rate {
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-dim); padding: 4px 8px; border-radius: 6px;
+    font-size: 12px; cursor: pointer;
+  }
+  .btn-reset-rate:hover { background: var(--btn-bg); }
+  .calc-total {
+    background: var(--btn-bg); border-radius: 10px; padding: 14px; margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .calc-total-label { font-size: 11px; color: var(--text-dim); font-weight: 700; text-transform: uppercase; }
+  .calc-total-hours { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .calc-total-money { font-size: 20px; font-weight: 800; color: #a6e3a1; }
+  .btn-copy-rates {
+    background: transparent; color: var(--accent);
+    border: 1px dashed var(--accent); padding: 8px; border-radius: 8px;
+    cursor: pointer; font-size: 12px; margin-top: 12px; width: 100%; font-weight: 600;
+  }
+  .btn-copy-rates:hover { background: rgba(137,180,250,0.15); }
+
+  .notes-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .note-section-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    color: var(--text-dim); margin: 12px 0 4px; letter-spacing: 0.5px;
+  }
+  .note-item {
+    background: var(--bg-card); border-radius: 10px; padding: 10px 12px;
+    cursor: pointer; border-left: 4px solid #f9e2af; transition: background 0.15s;
+  }
+  .note-item.important { border-left-color: #f38ba8; background: rgba(243,139,168,0.08); }
+  .note-item:hover { background: var(--bg-elem-hover); }
+  .note-item .note-date { font-size: 12px; color: #f9e2af; font-weight: 700; margin-bottom: 4px; }
+  .note-item.important .note-date { color: #f38ba8; }
+  .note-item .note-text { font-size: 13px; color: var(--text); white-space: pre-wrap; line-height: 1.4; }
+  .note-item .note-remind { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+  .notes-empty { color: var(--text-mute); text-align: center; padding: 20px; font-size: 14px; }
+
+  .offline-badge {
+    display: none; background: #f9e2af; color: #11111b;
+    padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  }
+  .offline-badge.show { display: inline-block; }
+
+  .reminder-modal { border: 2px solid #f38ba8; }
+  .reminder-item {
+    background: var(--bg-card); border-radius: 10px; padding: 12px;
+    margin-bottom: 8px; border-left: 4px solid #f38ba8;
+  }
+  .reminder-item .rem-date { font-size: 12px; color: #f38ba8; font-weight: 700; margin-bottom: 4px; }
+  .reminder-item .rem-note { font-size: 14px; color: var(--text); white-space: pre-wrap; line-height: 1.4; }
+  .reminder-item .rem-overdue { font-size: 11px; color: #f9e2af; margin-top: 4px; font-weight: 600; }
+
+  @media (max-width: 600px) {
+    body { padding: 6px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+    header { margin-bottom: 8px; gap: 6px; }
+    h1 { font-size: 15px; }
+    .nav { width: 100%; justify-content: space-between; gap: 4px; flex-wrap: nowrap; }
+    .nav button { padding: 7px 8px; font-size: 12px; }
+    .month-label { font-size: 14px; min-width: 0; flex: 1; }
+    .btn-today { font-size: 11px; padding: 7px 6px; white-space: nowrap; }
+    .btn-theme { font-size: 14px; padding: 6px 8px; }
+    .mode-section { padding: 8px; gap: 5px; margin-bottom: 8px; }
+    .btn-mode { padding: 6px 8px; font-size: 11px; }
+    .mode-banner { padding: 8px 10px; font-size: 12px; margin-bottom: 8px; }
+    .toolbar { gap: 4px; margin-bottom: 8px; }
+    .toolbar button { font-size: 11px; padding: 6px 8px; }
+    .legend { padding: 8px; gap: 6px; margin-bottom: 8px; }
+    .legend-item { gap: 3px; }
+    .legend input[type="text"] { width: 96px; font-size: 11px; padding: 3px 4px; }
+    .legend input[type="color"] { width: 22px; height: 22px; }
+    .weekdays, .calendar { gap: 2px; }
+    .weekday { padding: 3px 0; font-size: 10px; }
+    .day { min-height: 62px; padding: 16px 2px 2px 3px; border-radius: 5px; gap: 1px; }
+    .day .num { font-size: 11px; top: 2px; left: 3px; }
+    .day .note-badge { font-size: 9px; top: 2px; bottom: auto; right: 2px; }
+    .day .cont-badge { position: static; align-self: flex-start; font-size: 6.5px; padding: 0 3px; margin: 0 0 1px; border-radius: 3px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .shift-row { font-size: 8px; padding-left: 2px; border-left-width: 2px; line-height: 1.15; white-space: normal; overflow: hidden; }
+    .shift-row .shift-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shift-row .shift-time { display: block; font-size: 6.5px; margin-left: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .summary { padding: 10px; margin-top: 10px; }
+    .summary-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .summary-card .value { font-size: 15px; }
+    .calc-total-money { font-size: 18px; }
+    .modal { padding: 14px; }
+  }
+  @media (max-width: 360px) {
+    .day { min-height: 56px; }
+    .shift-row { font-size: 7px; }
+    .legend input[type="text"] { width: 84px; }
+  }
+
+
+  /* ===== баннеры напоминаний ===== */
+  #stripHost {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    padding: max(8px, env(safe-area-inset-top)) 8px 0; display: flex; flex-direction: column; gap: 6px;
+    pointer-events: none;
+  }
+  .remind-strip {
+    pointer-events: auto; display: flex; align-items: flex-start; gap: 10px;
+    background: #f38ba8; color: #11111b; border-radius: 12px; padding: 10px 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45); cursor: pointer;
+    animation: strip-in 0.3s ease-out; max-width: 640px; width: 100%; margin: 0 auto;
+  }
+  @keyframes strip-in { from { transform: translateY(-120%); opacity: 0; } to { transform: none; opacity: 1; } }
+  .remind-strip .rs-body { flex: 1; min-width: 0; }
+  .remind-strip .rs-date { font-size: 12px; font-weight: 800; }
+  .remind-strip .rs-note { font-size: 14px; font-weight: 600; margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
+  .remind-strip .rs-close { background: rgba(0,0,0,0.15); color: #11111b; border: none; border-radius: 6px; padding: 4px 9px; font-weight: 800; }
+  .mode-banner .mb-btns { margin-left: auto; display: flex; gap: 6px; }
+  .mode-banner .mb-btns button { margin-left: 0; }
+  /* ===== Один экран без прокрутки (телефон) ===== */
+  .summary-bar, .sum-close, .btn-legend { display: none; }
+  @media (max-width: 600px) {
+    html, body { height: 100%; overflow: hidden; }
+    body { height: 100vh; height: 100dvh; padding: 6px; padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+    .container { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+    .title-full { display: none; }
+    h1 { gap: 0; }
+    header { margin-bottom: 6px; flex-shrink: 0; }
+    .mode-label { display: none; }
+    .mode-section { flex-shrink: 0; padding: 5px; margin-bottom: 6px; }
+    #modeToolbar { width: 100%; flex-wrap: nowrap !important; gap: 4px !important; }
+    .btn-mode { flex: 1 1 0; min-width: 0; justify-content: center; padding: 6px 3px; font-size: 10px; gap: 3px; }
+    .btn-mode .dot { width: 6px; height: 6px; }
+    .btn-mode span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .mode-banner { flex-shrink: 0; padding: 5px 8px; margin-bottom: 6px; font-size: 11px; animation: none; }
+    .mode-banner span:nth-child(2) { display: none; }
+    .toolbar { flex-shrink: 0; flex-wrap: nowrap; gap: 3px; margin-bottom: 6px; }
+    .toolbar button { flex: 1 1 0; min-width: 0; padding: 6px 2px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .btn-legend { display: inline-block; }
+    .legend { display: none; flex-shrink: 0; max-height: 30vh; overflow-y: auto; margin-bottom: 6px; }
+    .legend.open { display: flex; }
+    .weekdays { flex-shrink: 0; }
+    .calendar { flex: 1 1 0; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+    .day { min-height: 0; }
+    .summary-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0; margin-top: 6px; padding: 9px 12px; border-radius: 10px;
+      background: var(--bg-card); border: 1px solid var(--border-soft);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .summary-bar .sb-money { color: #a6e3a1; }
+    .summary-bar .sb-arrow { color: var(--text-dim); font-size: 11px; }
+    .summary {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      max-height: 65vh; overflow-y: auto; margin: 0; border-radius: 16px 16px 0 0;
+      border: 1px solid var(--border); box-shadow: 0 -8px 30px rgba(0,0,0,0.5);
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+    .summary.open { display: block; }
+    .summary h3 { display: flex; justify-content: space-between; align-items: center; }
+    .sum-close { display: inline-block; padding: 4px 10px; }
+  }
+  @media (max-width: 360px) {
+    .month-label { font-size: 12px; white-space: nowrap; }
+    .btn-today { font-size: 10px; padding: 7px 4px; }
+    .nav button { padding: 7px 6px; }
+    .toolbar button { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1><span class="title-full">📅 Рабочий календарь</span> <span class="offline-badge" id="offlineBadge">Офлайн</span></h1>
+    <div class="nav">
+      <button onclick="changeMonth(-1)">◀</button>
+      <div class="month-label" id="monthLabel"></div>
+      <button onclick="changeMonth(1)">▶</button>
+      <button class="btn-today" id="todayBtn" onclick="goToday()">Сегодня</button>
+      <button class="btn-theme" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+      <button class="btn-install" id="installBtn" onclick="installApp()">⬇ Установить</button>
+    </div>
+  </header>
+
+  <div class="mode-section">
+    <span class="mode-label">Отметить:</span>
+    <div id="modeToolbar" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+  </div>
+
+  <div id="modeBanner" class="mode-banner" style="display:none;"></div>
+
+  <div class="toolbar">
+    <button class="btn-calc" onclick="openCalc()">💰 Расчёт</button>
+    <button class="btn-notes" onclick="openNotesList()">📝 Заметки</button>
+    <button onclick="exportData()">💾 Экспорт</button>
+    <button onclick="document.getElementById('importFile').click()">📂 Импорт</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    <button class="btn-legend" id="legendBtn" onclick="toggleLegend()">🎨 Работы</button>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="weekdays">
+    <div class="weekday">Пн</div><div class="weekday">Вт</div><div class="weekday">Ср</div>
+    <div class="weekday">Чт</div><div class="weekday">Пт</div>
+    <div class="weekday weekend">Сб</div><div class="weekday weekend">Вс</div>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="summary-bar" id="summaryBar" onclick="toggleSummary()"></div>
+
+  <div class="summary" id="summaryBox">
+    <h3>📊 Итого за месяц <button class="sum-close" onclick="toggleSummary()">✕</button></h3>
+    <div class="summary-grid" id="summaryGrid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle">Редактировать день</h3>
+    <div id="shiftsContainer"></div>
+    <button id="addShiftBtn" class="btn-add-shift" onclick="addShift()">+ Добавить вторую работу</button>
+    <div class="preview" id="durationPreview"></div>
+    <label>📝 Заметка</label>
+    <textarea id="noteInput" placeholder="Например: подработка, замена, доплата..."></textarea>
+
+    <div class="important-box" id="importantBox">
+      <label class="important-toggle">
+        <input type="checkbox" id="importantCheck" onchange="onImportantToggle()">
+        <span>⭐ Важная заметка</span>
+      </label>
+      <div class="reminder-select-row" id="reminderSelectRow">
+        <label>🔔 Напомнить за:</label>
+        <select id="remindBeforeSelect">
+          <option value="">Не напоминать</option>
+          <option value="1d">1 день до смены</option>
+          <option value="12h">12 часов</option>
+          <option value="6h">6 часов</option>
+          <option value="2h">2 часа</option>
+          <option value="1h">1 час</option>
+        </select>
+        <div style="font-size:11px;color:var(--text-mute);margin-top:6px;" id="reminderInfo"></div>
+        <label style="margin-top:12px">📲 Как оповестить:</label>
+        <select id="remindStyleSelect">
+          <option value="modal">Окно по центру экрана</option>
+          <option value="strip">Полоса-баннер сверху</option>
+          <option value="system">Системное уведомление</option>
+          <option value="all">Всё сразу</option>
+        </select>
+        <button type="button" class="btn-add-shift" onclick="testReminder()">▶ Проверить оповещение</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-danger" onclick="deleteDay()">Очистить</button>
+      <button onclick="closeModal()">Отмена</button>
+      <button class="btn-primary" onclick="saveDay()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="stripHost"></div>
+
+<div class="modal-overlay" id="timeModal">
+  <div class="modal">
+    <h3 id="timeModalTitle">🕒 Время работы</h3>
+    <div style="font-size:12px;color:var(--text-dim);line-height:1.4;">Выберите время один раз — оно запомнится, и при нажатии на дату время проставится само.</div>
+    <div class="row">
+      <div><label>С</label><input type="time" id="jobStartInput"></div>
+      <div><label>По</label><input type="time" id="jobEndInput"></div>
+    </div>
+    <div class="preview" id="jobTimePreview"></div>
+    <div class="modal-actions">
+      <button class="btn-danger" onclick="clearJobTime()">Без времени</button>
+      <button onclick="closeJobTime()">Отмена</button>
+      <button class="btn-primary" onclick="saveJobTime()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="notesModal">
+  <div class="modal">
+    <h3>📝 Заметки за месяц</h3>
+    <div class="notes-list" id="notesList"></div>
+    <div class="modal-actions"><button onclick="closeNotesList()">Закрыть</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="calcModal">
+  <div class="modal calc-modal">
+    <h3>💰 Расчёт зарплаты</h3>
+    <div class="calc-nav">
+      <button onclick="calcChangeMonth(-1)">◀</button>
+      <span class="calc-month-label" id="calcMonthLabel"></span>
+      <button onclick="calcChangeMonth(1)">▶</button>
+    </div>
+    <div class="calc-table" id="calcTable"></div>
+    <button class="btn-copy-rates" onclick="copyPrevMonthRates()">↩ Скопировать ставки с прошлого месяца</button>
+    <div class="calc-total">
+      <div>
+        <div class="calc-total-label">ИТОГО за месяц</div>
+        <div class="calc-total-hours" id="calcTotalHours">0ч</div>
+      </div>
+      <div class="calc-total-money" id="calcTotalMoney">0 ₽</div>
+    </div>
+    <div class="modal-actions">
+      <button onclick="closeCalc()">Закрыть</button>
+      <button class="btn-primary" onclick="saveCalcRates()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="reminderModal">
+  <div class="modal reminder-modal">
+    <h3>🔔 Напоминание</h3>
+    <div id="reminderList"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="closeReminderPopup()">OK, понятно</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================== ТЕМА ================== */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = theme === 'light' ? '☀️' : '🌙';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#f0f0f5' : '#1e1e2e');
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  const next = cur === 'light' ? 'dark' : 'light';
+  localStorage.setItem('theme', next);
+  applyTheme(next);
+}
+applyTheme(localStorage.getItem('theme') || 'dark');
+
+/* ================== PWA + OFFLINE ================== */
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().then(granted => {
+    console.log('[Storage]', granted ? 'постоянно' : 'не предоставлено');
+  }).catch(() => {});
+}
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('[SW]', err));
+  });
+}
+
+function updateOnlineStatus() {
+  const badge = document.getElementById('offlineBadge');
+  if (!badge) return;
+  if (navigator.onLine) badge.classList.remove('show');
+  else badge.classList.add('show');
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBtn').classList.add('show');
+});
+function installApp() {
+  if (!deferredPrompt) { showToast('Safari → «Поделиться» → «На экран Домой»', '#89b4fa'); return; }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    document.getElementById('installBtn').classList.remove('show');
+  });
+}
+
+/* ================== ДАННЫЕ ================== */
+const DEFAULT_JOBS = [
+  { id: 'guta',     name: 'Гута клиник', color: '#e91e63', rate: 0, defaultStart: '08:00', defaultEnd: '08:00' },
+  { id: 'hospital', name: '12 больница', color: '#42a5f5', rate: 0, defaultStart: '', defaultEnd: '' },
+  { id: 'gemohelp', name: 'Гемохелп',    color: '#90a4ae', rate: 0, defaultStart: '', defaultEnd: '' },
+  { id: 'weekend',  name: 'Выходные',    color: '#ef5350', rate: 0, defaultStart: '', defaultEnd: '' },
+];
+function safeLoad(key, fallback) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return (v === null || v === undefined) ? fallback : v;
+  } catch (e) { console.warn('Повреждены данные', key); return fallback; }
+}
+let jobs = safeLoad('jobs_v2', null);
+if (!Array.isArray(jobs) || jobs.length === 0) jobs = DEFAULT_JOBS.map(j => ({ ...j }));
+let days = safeLoad('days', {});
+if (typeof days !== 'object' || Array.isArray(days)) days = {};
+let monthRates = safeLoad('monthRates', {});
+if (typeof monthRates !== 'object' || Array.isArray(monthRates)) monthRates = {};
+let firedReminders = safeLoad('firedReminders', []);
+if (!Array.isArray(firedReminders)) firedReminders = [];
+jobs.forEach(j => {
+  if (j.rate === undefined) j.rate = 0;
+  if (j.defaultStart === undefined) j.defaultStart = j.id === 'guta' ? '08:00' : '';
+  if (j.defaultEnd === undefined) j.defaultEnd = j.id === 'guta' ? '08:00' : '';
+});
+Object.keys(days).forEach(key => {
+  const d = days[key];
+  if (d && d.jobId !== undefined) {
+    days[key] = {
+      shifts: d.jobId ? [{ jobId: d.jobId, start: d.start || '', end: d.end || '' }] : [],
+      note: d.note || '',
+      important: d.important || false,
+      remindBefore: d.remindBefore || ''
+    };
+  }
+});
+let currentDate = new Date();
+let currentYear = currentDate.getFullYear();
+let currentMonth = currentDate.getMonth();
+let editingDateKey = null;
+let editingShifts = [];
+let calcYear = 0, calcMonth = 0;
+let activeMode = null;
+
+function save() {
+  try {
+    localStorage.setItem('jobs_v2', JSON.stringify(jobs));
+    localStorage.setItem('days', JSON.stringify(days));
+    localStorage.setItem('monthRates', JSON.stringify(monthRates));
+    localStorage.setItem('firedReminders', JSON.stringify(firedReminders));
+  } catch (e) {
+    showToast('❌ Не удалось сохранить — сделайте экспорт', '#ef5350');
+  }
+}
+
+function getMonthKey(y, m) { return `${y}-${pad(m + 1)}`; }
+function getRate(jobId, y, m) {
+  const mk = getMonthKey(y, m);
+  if (monthRates[mk] && monthRates[mk][jobId] !== undefined) return monthRates[mk][jobId];
+  // ставка переносится с ближайшего предыдущего месяца, где она задана
+  const earlier = Object.keys(monthRates)
+    .filter(k => k < mk && monthRates[k] && monthRates[k][jobId] !== undefined)
+    .sort();
+  if (earlier.length) return monthRates[earlier[earlier.length - 1]][jobId];
+  const job = jobs.find(j => j.id === jobId);
+  return job ? (job.rate || 0) : 0;
+}
+function isMonthRateSet(jobId, y, m) {
+  const mk = getMonthKey(y, m);
+  return !!(monthRates[mk] && monthRates[mk][jobId] !== undefined);
+}
+function pad(n) { return String(n).padStart(2, '0'); }
+function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+function parseTime(t) { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+function calcDuration(start, end) {
+  const s = parseTime(start), e = parseTime(end);
+  if (s === null || e === null) return 0;
+  let mins = e - s; if (mins <= 0) mins += 24 * 60; return mins;
+}
+function formatDuration(mins) {
+  if (!mins) return '0ч';
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return m === 0 ? h + 'ч' : h + 'ч ' + m + 'м';
+}
+function formatMoney(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+function compactTime(t) { if (!t) return ''; const [h, m] = t.split(':'); return m === '00' ? h : t; }
+function pluralShifts(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return n + ' смена';
+  if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return n + ' смены';
+  return n + ' смен';
+}
+function getShifts(key) {
+  const info = days[key];
+  if (!info) return [];
+  if (info.jobId !== undefined) {
+    return info.jobId ? [{ jobId: info.jobId, start: info.start || '', end: info.end || '' }] : [];
+  }
+  return info.shifts || [];
+}
+function getContinuation(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const prev = new Date(y, m - 1, d - 1);
+  const prevKey = dateKey(prev.getFullYear(), prev.getMonth(), prev.getDate());
+  const shifts = getShifts(prevKey);
+  let maxEnd = null;
+  for (const s of shifts) {
+    if (!s.start || !s.end) continue;
+    const st = parseTime(s.start), en = parseTime(s.end);
+    if (en === null || st === null) continue;
+    if (en <= st && en > 0) { if (!maxEnd || en > parseTime(maxEnd)) maxEnd = s.end; }
+  }
+  return maxEnd ? { until: maxEnd } : null;
+}
+function hasNote(key) { return days[key] && days[key].note && days[key].note.trim() !== ''; }
+function isImportant(key) { return days[key] && days[key].important; }
+function getHoursForJob(jobId, y, m) {
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  let mins = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    for (const s of getShifts(dateKey(y, m, d))) {
+      if (s.jobId === jobId && s.start && s.end) mins += calcDuration(s.start, s.end);
+    }
+  }
+  return mins;
+}
+function getShiftsCountForJob(jobId, y, m) {
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  let count = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    for (const s of getShifts(dateKey(y, m, d))) {
+      if (s.jobId === jobId && s.start && s.end) count++;
+    }
+  }
+  return count;
+}
+
+/* ================== КНОПКА «СЕГОДНЯ» С ДАТОЙ ================== */
+function updateTodayButton() {
+  const btn = document.getElementById('todayBtn');
+  if (!btn) return;
+  const t = new Date();
+  const months = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  btn.textContent = `Сегодня · ${t.getDate()} ${months[t.getMonth()]}`;
+  // подсветка, если уже смотрим текущий месяц
+  if (currentYear === t.getFullYear() && currentMonth === t.getMonth()) {
+    btn.classList.add('on-current');
+  } else {
+    btn.classList.remove('on-current');
+  }
+}
+
+/* ================== НАПОМИНАНИЯ ================== */
+const REMIND_OFFSETS = {
+  '1d': 24 * 3600 * 1000,
+  '12h': 12 * 3600 * 1000,
+  '6h': 6 * 3600 * 1000,
+  '2h': 2 * 3600 * 1000,
+  '1h': 3600 * 1000
+};
+const REMIND_LABELS = {
+  '1d': 'за 1 день',
+  '12h': 'за 12 часов',
+  '6h': 'за 6 часов',
+  '2h': 'за 2 часа',
+  '1h': 'за 1 час'
+};
+
+function getReminderTime(key, remindBefore) {
+  const offset = REMIND_OFFSETS[remindBefore];
+  if (!offset) return null;
+  const [y, m, d] = key.split('-').map(Number);
+  const shifts = getShifts(key);
+  let baseTime;
+  const withStart = shifts.find(s => s.start);
+  if (withStart) {
+    const [h, min] = withStart.start.split(':').map(Number);
+    baseTime = new Date(y, m - 1, d, h, min, 0).getTime();
+  } else {
+    baseTime = new Date(y, m - 1, d, 9, 0, 0).getTime();
+  }
+  return baseTime - offset;
+}
+
+function formatReminderDate(key, remindBefore) {
+  const t = getReminderTime(key, remindBefore);
+  if (!t) return '';
+  const d = new Date(t);
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function checkReminders() {
+  const now = Date.now();
+  const newFired = [];
+  firedReminders = firedReminders.filter(id => { const k = id.split('|')[0]; return days[k] && days[k].important; });
+  Object.keys(days).forEach(key => {
+    const d = days[key];
+    if (!d.important || !d.remindBefore || !d.note) return;
+    const remindAt = getReminderTime(key, d.remindBefore);
+    if (!remindAt) return;
+    const id = key + '|' + d.remindBefore;
+    if (remindAt <= now && !firedReminders.includes(id)) {
+      newFired.push({ key, note: d.note, remindAt, id, remindBefore: d.remindBefore });
+      firedReminders.push(id);
+    }
+  });
+  if (newFired.length > 0) {
+    save();
+    deliverReminders(newFired);
+  }
+}
+
+function showReminderPopup(items) {
+  const list = document.getElementById('reminderList');
+  list.innerHTML = '';
+  const now = Date.now();
+  items.forEach(r => {
+    const [y, m, dd] = r.key.split('-').map(Number);
+    const div = document.createElement('div');
+    div.className = 'reminder-item';
+    const overdue = r.remindAt < now - 60 * 1000;
+    const overdueLabel = overdue
+      ? `<div class="rem-overdue">⏰ Пропущено (${REMIND_LABELS[r.remindBefore]} до смены)</div>`
+      : `<div class="rem-overdue" style="color:#a6e3a1;">✓ Сработало ${REMIND_LABELS[r.remindBefore]} до смены</div>`;
+    div.innerHTML = `
+      <div class="rem-date">📅 ${pad(dd)}.${pad(m)}.${y}</div>
+      <div class="rem-note">${escapeHtml(r.note)}</div>
+      ${overdueLabel}
+    `;
+    list.appendChild(div);
+  });
+  document.getElementById('reminderModal').classList.add('active');
+}
+
+function deliverReminders(items, forceStyle) {
+  const modalItems = [], stripItems = [];
+  items.forEach(r => {
+    const style = forceStyle || (days[r.key] && days[r.key].remindStyle) || 'modal';
+    const wantModal = style === 'modal' || style === 'all';
+    const wantStrip = style === 'strip' || style === 'all';
+    const wantSys = style === 'system' || style === 'all';
+    const sysOk = wantSys ? notifyReminder(r) : false;
+    if (wantModal) modalItems.push(r);
+    if (wantStrip) stripItems.push(r);
+    // системное уведомление недоступно или приложение открыто — показываем полосу, чтобы не пропустить
+    if (wantSys && !wantModal && !wantStrip && (!sysOk || !document.hidden)) stripItems.push(r);
+  });
+  if (modalItems.length) showReminderPopup(modalItems);
+  if (stripItems.length) showReminderStrips(stripItems);
+  playReminderSound();
+}
+function showReminderStrips(items) {
+  const host = document.getElementById('stripHost');
+  items.forEach(r => {
+    const [y, m, d] = r.key.split('-');
+    const el = document.createElement('div');
+    el.className = 'remind-strip';
+    el.innerHTML = `<div class="rs-body"><div class="rs-date">🔔 Смена ${d}.${m}.${y}</div><div class="rs-note">${escapeHtml(r.note)}</div></div><button class="rs-close">✕</button>`;
+    el.querySelector('.rs-close').onclick = e => { e.stopPropagation(); el.remove(); };
+    el.onclick = () => { el.remove(); if (!r.test) openModal(r.key); };
+    host.appendChild(el);
+  });
+}
+function testReminder() {
+  if (!editingDateKey) return;
+  const style = document.getElementById('remindStyleSelect').value;
+  if (style === 'system' || style === 'all') requestNotifyPermission();
+  const note = document.getElementById('noteInput').value.trim() || 'Проверка оповещения';
+  const rb = document.getElementById('remindBeforeSelect').value || '1h';
+  deliverReminders([{ key: editingDateKey, note, remindAt: Date.now(), remindBefore: rb, id: 'test|' + Date.now(), test: true }], style);
+}
+
+function notifyReminder(r) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    const [y, m, d] = r.key.split('-');
+    const title = `🔔 Смена ${d}.${m}.${y}`;
+    const opts = { body: r.note, tag: r.id, icon: 'icon-192.png' };
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts)).catch(() => {});
+    } else {
+      new Notification(title, opts);
+    }
+    return true;
+  } catch (e) { return false; }
+}
+function requestNotifyPermission() {
+  try {
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  } catch (e) {}
+}
+
+function closeReminderPopup() {
+  document.getElementById('reminderModal').classList.remove('active');
+}
+
+function playReminderSound() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const now = ctx.currentTime;
+    [0, 0.25, 0.5].forEach(offset => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0, now + offset);
+      gain.gain.linearRampToValueAtTime(0.35, now + offset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.18);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.2);
+    });
+  } catch (e) { console.warn('Audio:', e); }
+}
+
+function clearFiredForDay(key) {
+  firedReminders = firedReminders.filter(id => !id.startsWith(key + '|'));
+}
+
+setInterval(checkReminders, 60 * 1000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { checkReminders(); updateTodayButton(); }
+});
+// обновляем дату в кнопке раз в минуту (переход через полночь)
+setInterval(updateTodayButton, 60 * 1000);
+
+/* ================== ВРЕМЯ ДЛЯ РАБОТЫ ================== */
+let editingJobId = null;
+function openJobTime(jobId) {
+  const job = jobs.find(j => j.id === jobId);
+  if (!job) return;
+  editingJobId = jobId;
+  job.timeAsked = true; save();
+  document.getElementById('timeModalTitle').textContent = '🕒 ' + job.name + ' — время';
+  document.getElementById('jobStartInput').value = job.defaultStart || '';
+  document.getElementById('jobEndInput').value = job.defaultEnd || '';
+  updateJobTimePreview();
+  document.getElementById('timeModal').classList.add('active');
+}
+function updateJobTimePreview() {
+  const s = document.getElementById('jobStartInput').value;
+  const e = document.getElementById('jobEndInput').value;
+  const el = document.getElementById('jobTimePreview');
+  if (s && e) {
+    const dur = calcDuration(s, e);
+    const next = parseTime(e) <= parseTime(s) ? ' · заканчивается на следующий день' : '';
+    el.textContent = '⏱ ' + s + '–' + e + ' (' + formatDuration(dur) + ')' + next;
+    el.style.color = '#a6e3a1';
+  } else {
+    el.textContent = 'Укажите начало и конец';
+    el.style.color = 'var(--text-mute)';
+  }
+}
+function closeJobTime() {
+  document.getElementById('timeModal').classList.remove('active');
+  editingJobId = null;
+  renderToolbar(); updateModeBanner();
+}
+function saveJobTime() {
+  const job = jobs.find(j => j.id === editingJobId);
+  if (!job) return closeJobTime();
+  const s = document.getElementById('jobStartInput').value;
+  const e = document.getElementById('jobEndInput').value;
+  if ((s && !e) || (!s && e)) { showToast('Укажите и начало, и конец', '#f9e2af'); return; }
+  job.defaultStart = s; job.defaultEnd = e;
+  save();
+  showToast(s ? `✓ ${job.name}: ${s}–${e}` : 'Время убрано', job.color);
+  closeJobTime();
+}
+function clearJobTime() {
+  const job = jobs.find(j => j.id === editingJobId);
+  if (job) { job.defaultStart = ''; job.defaultEnd = ''; save(); }
+  closeJobTime();
+}
+
+/* ================== РЕЖИМЫ ================== */
+function setMode(modeId) {
+  if (activeMode === modeId) activeMode = null;
+  else {
+    activeMode = modeId;
+    const job = jobs.find(j => j.id === modeId);
+    // первый раз — предлагаем выбрать время для этой работы
+    if (job && job.id !== 'weekend' && !job.timeAsked && !(job.defaultStart && job.defaultEnd)) {
+      renderToolbar(); updateModeBanner();
+      openJobTime(modeId);
+      return;
+    }
+  }
+  renderToolbar();
+  updateModeBanner();
+}
+function clearMode() {
+  activeMode = null;
+  renderToolbar();
+  updateModeBanner();
+}
+function renderToolbar() {
+  const tb = document.getElementById('modeToolbar');
+  tb.innerHTML = '';
+  jobs.forEach(job => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-mode';
+    const isActive = activeMode === job.id;
+    if (isActive) btn.classList.add('active');
+
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = isActive ? '#fff' : job.color;
+    btn.appendChild(dot);
+
+    const text = document.createElement('span');
+    text.textContent = job.name;
+    text.style.color = isActive ? '#fff' : job.color;
+    btn.appendChild(text);
+
+    btn.style.background = isActive ? job.color : 'var(--bg-elem)';
+    btn.style.borderColor = isActive ? job.color : 'var(--border)';
+
+    // короткое нажатие — режим, долгое — окно выбора времени
+    let lpTimer = null, lpFired = false;
+    btn.addEventListener('pointerdown', () => {
+      lpFired = false;
+      if (job.id === 'weekend') return;
+      lpTimer = setTimeout(() => { lpFired = true; openJobTime(job.id); }, 550);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, () => clearTimeout(lpTimer)));
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.onclick = () => { if (lpFired) { lpFired = false; return; } setMode(job.id); };
+    tb.appendChild(btn);
+  });
+}
+function updateModeBanner() {
+  const banner = document.getElementById('modeBanner');
+  if (!activeMode) {
+    banner.style.display = 'none';
+    document.body.classList.remove('mode-active');
+    return;
+  }
+  const job = jobs.find(j => j.id === activeMode);
+  if (!job) { banner.style.display = 'none'; return; }
+
+  document.body.classList.add('mode-active');
+  banner.style.display = 'flex';
+  banner.style.background = job.color + '22';
+  banner.style.color = job.color;
+  banner.style.border = '2px solid ' + job.color;
+
+  let defaultInfo = '';
+  if (job.defaultStart && job.defaultEnd) {
+    const dur = calcDuration(job.defaultStart, job.defaultEnd);
+    defaultInfo = ` · ${job.defaultStart}–${job.defaultEnd} (${formatDuration(dur)})`;
+  } else if (job.id !== 'weekend') {
+    defaultInfo = ' · время не задано';
+  }
+
+  banner.innerHTML = `
+    <span>🎯 <b>${escapeHtml(job.name)}</b>${defaultInfo}</span>
+    <span style="font-weight:400;opacity:0.85;">Нажми на день, чтобы поставить/убрать</span>
+    <span class="mb-btns">
+      ${job.id !== 'weekend' ? `<button onclick="openJobTime('${job.id}')">🕒 Время</button>` : ''}
+      <button onclick="clearMode()">✕ Выйти</button>
+    </span>
+  `;
+}
+
+/* ================== КЛИК ПО ДНЮ ================== */
+function handleDayClick(key) {
+  if (activeMode) toggleDayJob(key, activeMode);
+  else openModal(key);
+}
+
+function toggleDayJob(key, jobId) {
+  const shifts = getShifts(key);
+  const existingIdx = shifts.findIndex(s => s.jobId === jobId);
+  const job = jobs.find(j => j.id === jobId);
+
+  if (existingIdx >= 0) {
+    shifts.splice(existingIdx, 1);
+    const note = days[key]?.note || '';
+    const important = days[key]?.important || false;
+    const remindBefore = days[key]?.remindBefore || '';
+    const remindStyle = days[key]?.remindStyle || 'modal';
+    if (shifts.length === 0 && !note) delete days[key];
+    else days[key] = { shifts, note, important, remindBefore, remindStyle };
+    save();
+    renderCalendar();
+    showToast(`✕ Убрано: ${job?.name || jobId}`, '#ef5350');
+    return;
+  }
+
+  if (shifts.length >= 2) {
+    showToast('Максимум 2 работы в день', '#f9e2af');
+    return;
+  }
+  const newShift = {
+    jobId,
+    start: job?.defaultStart || '',
+    end: job?.defaultEnd || ''
+  };
+  shifts.push(newShift);
+  days[key] = {
+    shifts,
+    note: days[key]?.note || '',
+    important: days[key]?.important || false,
+    remindBefore: days[key]?.remindBefore || '',
+    remindStyle: days[key]?.remindStyle || 'modal'
+  };
+  save();
+  renderCalendar();
+
+  let info = job?.name || jobId;
+  if (newShift.start && newShift.end) {
+    info += ` ${newShift.start}–${newShift.end}`;
+    const dur = calcDuration(newShift.start, newShift.end);
+    if (dur > 0) info += ` (${formatDuration(dur)})`;
+  }
+  showToast(`✓ ${info}`, job?.color || '#a6e3a1');
+}
+
+/* ================== ЛЕГЕНДА ================== */
+function renderLegend() {
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '<span style="font-size:12px;color:var(--text-dim);">Работы:</span>';
+  jobs.forEach((job, idx) => {
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `
+      <input type="color" value="${job.color}" onchange="updateJobColor(${idx}, this.value)">
+      <input type="text" value="${escapeHtml(job.name)}" onchange="updateJobName(${idx}, this.value)">
+    `;
+    legend.appendChild(item);
+  });
+}
+function updateJobColor(idx, color) {
+  jobs[idx].color = color; save(); renderLegend(); renderToolbar(); renderCalendar();
+  if (activeMode === jobs[idx].id) updateModeBanner();
+}
+function updateJobName(idx, name) {
+  jobs[idx].name = name; save(); renderLegend(); renderToolbar(); renderCalendar();
+  if (activeMode === jobs[idx].id) updateModeBanner();
+}
+
+/* ================== КАЛЕНДАРЬ ================== */
+function renderCalendar() {
+  const calendar = document.getElementById('calendar');
+  calendar.innerHTML = '';
+  const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  document.getElementById('monthLabel').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+  const firstDay = new Date(currentYear, currentMonth, 1);
+  let startOffset = firstDay.getDay() - 1;
+  if (startOffset < 0) startOffset = 6;
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+  const today = new Date();
+  const isCurrentMonthView = today.getFullYear() === currentYear && today.getMonth() === currentMonth;
+  for (let i = startOffset - 1; i >= 0; i--) {
+    calendar.appendChild(createDayCell(prevMonthDays - i, true, false, null, false));
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dow = new Date(currentYear, currentMonth, d).getDay();
+    const isWeekend = (dow === 0 || dow === 6);
+    const isToday = isCurrentMonthView && today.getDate() === d;
+    calendar.appendChild(createDayCell(d, false, isWeekend, dateKey(currentYear, currentMonth, d), isToday));
+  }
+  const total = calendar.children.length;
+  const rem = total % 7;
+  if (rem !== 0) for (let i = 1; i <= 7 - rem; i++) calendar.appendChild(createDayCell(i, true, false, null, false));
+  renderSummary();
+  updateTodayButton();
+}
+function createDayCell(dayNum, otherMonth, isWeekend, key, isToday) {
+  const cell = document.createElement('div');
+  cell.className = 'day';
+  if (otherMonth) cell.classList.add('other-month');
+  if (isWeekend) cell.classList.add('weekend');
+  if (isToday) cell.classList.add('today');
+  if (key && hasNote(key)) cell.classList.add(isImportant(key) ? 'has-important' : 'has-note');
+
+  const numDiv = document.createElement('div');
+  numDiv.className = 'num'; numDiv.textContent = dayNum;
+  cell.appendChild(numDiv);
+
+  if (key && hasNote(key)) {
+    const b = document.createElement('div');
+    b.className = 'note-badge' + (isImportant(key) ? ' important' : '');
+    b.textContent = isImportant(key) ? '⭐' : '📝';
+    b.title = (isImportant(key) ? 'Важно: ' : '') + days[key].note;
+    cell.appendChild(b);
+  }
+
+  if (key) {
+    const cont = getContinuation(key);
+    if (cont) {
+      const b = document.createElement('div');
+      b.className = 'cont-badge'; b.textContent = '◀ до ' + cont.until;
+      cell.appendChild(b);
+    }
+  }
+
+  if (key && days[key]) {
+    const shifts = getShifts(key).filter(s => s.jobId || s.start || s.end);
+    if (shifts.length === 1) {
+      const job = jobs.find(j => j.id === shifts[0].jobId);
+      if (job) { cell.style.background = job.color + '25'; cell.style.borderColor = job.color; }
+    } else if (shifts.length >= 2) {
+      const j1 = jobs.find(j => j.id === shifts[0].jobId);
+      const j2 = jobs.find(j => j.id === shifts[1].jobId);
+      if (j1 && j2) cell.style.background = `linear-gradient(135deg, ${j1.color}30 0%, ${j1.color}30 46%, ${j2.color}30 54%, ${j2.color}30 100%)`;
+      else if (j1) { cell.style.background = j1.color + '25'; cell.style.borderColor = j1.color; }
+    }
+    shifts.forEach(shift => {
+      const job = jobs.find(j => j.id === shift.jobId);
+      const row = document.createElement('div');
+      row.className = 'shift-row';
+      if (job) row.style.borderLeftColor = job.color;
+      const name = job ? job.name : '—';
+      const timeStr = shift.start && shift.end ? `${compactTime(shift.start)}–${compactTime(shift.end)}` : '';
+      const mins = shift.start && shift.end ? calcDuration(shift.start, shift.end) : 0;
+      const durStr = mins > 0 ? ' · ' + formatDuration(mins) : '';
+      row.innerHTML = `<span class="shift-name" style="color:${job ? job.color : 'var(--text)'}">${escapeHtml(name)}</span><span class="shift-time">${timeStr}${durStr}</span>`;
+      cell.appendChild(row);
+    });
+  }
+  if (key) cell.addEventListener('click', () => handleDayClick(key));
+  return cell;
+}
+
+/* ================== ИТОГИ ================== */
+function toggleLegend() {
+  document.getElementById('legend').classList.toggle('open');
+}
+function toggleSummary() {
+  document.getElementById('summaryBox').classList.toggle('open');
+  updateSummaryBar();
+}
+function updateSummaryBar(totalMinutes, totalEarnings) {
+  const bar = document.getElementById('summaryBar');
+  if (!bar) return;
+  if (totalMinutes !== undefined) bar.dataset.min = totalMinutes;
+  if (totalEarnings !== undefined) bar.dataset.money = totalEarnings;
+  const open = document.getElementById('summaryBox').classList.contains('open');
+  const mins = +bar.dataset.min || 0, money = +bar.dataset.money || 0;
+  bar.innerHTML = `<span>📊 Итого: ${formatDuration(mins)}</span>` +
+    (money > 0 ? `<span class="sb-money">${formatMoney(money)}</span>` : '') +
+    `<span class="sb-arrow">${open ? '▼' : '▲'}</span>`;
+}
+
+function renderSummary() {
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  let totalMinutes = 0, totalEarnings = 0, weekendCount = 0;
+  const byJob = {};
+  for (let d = 1; d <= daysInMonth; d++) {
+    const shifts = getShifts(dateKey(currentYear, currentMonth, d));
+    if (shifts.length === 0) continue;
+    let hasWeekend = false;
+    for (const s of shifts) {
+      if (!s.jobId) continue;
+      const job = jobs.find(j => j.id === s.jobId);
+      if (!job) continue;
+      if (job.id === 'weekend') { hasWeekend = true; continue; }
+      if (!s.start || !s.end) continue;
+      const mins = calcDuration(s.start, s.end);
+      const rate = getRate(job.id, currentYear, currentMonth);
+      const earnings = (mins / 60) * rate;
+      totalMinutes += mins;
+      totalEarnings += earnings;
+      if (!byJob[job.id]) byJob[job.id] = { minutes: 0, shifts: 0, earnings: 0 };
+      byJob[job.id].minutes += mins;
+      byJob[job.id].shifts += 1;
+      byJob[job.id].earnings += earnings;
+    }
+    if (hasWeekend) weekendCount++;
+  }
+  updateSummaryBar(totalMinutes, totalEarnings);
+  const grid = document.getElementById('summaryGrid');
+  grid.innerHTML = '';
+  const totalCard = document.createElement('div');
+  totalCard.className = 'summary-card';
+  totalCard.style.borderLeftColor = '#fab387';
+  totalCard.innerHTML = `
+    <div class="label">Всего отработано</div>
+    <div class="value">${formatDuration(totalMinutes)}</div>
+    ${totalEarnings > 0 ? `<div class="label" style="margin-top:6px">Заработок</div><div class="value money">${formatMoney(totalEarnings)}</div>` : ''}
+    ${weekendCount > 0 ? `<div class="label" style="margin-top:6px;color:var(--weekend)">Выходных: ${weekendCount}</div>` : ''}
+  `;
+  grid.appendChild(totalCard);
+  jobs.forEach(job => {
+    if (job.id === 'weekend') return;
+    const data = byJob[job.id];
+    if (!data) return;
+    const card = document.createElement('div');
+    card.className = 'summary-card';
+    card.style.borderLeftColor = job.color;
+    card.innerHTML = `
+      <div class="label" style="color:${job.color};font-weight:700">${escapeHtml(job.name || '—')}</div>
+      <div class="value">${formatDuration(data.minutes)}</div>
+      <div class="label" style="margin-top:4px">${pluralShifts(data.shifts)}</div>
+      ${data.earnings > 0 ? `<div class="value money" style="margin-top:6px">${formatMoney(data.earnings)}</div>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function showToast(text, bg) {
+  const toast = document.createElement('div');
+  toast.textContent = text;
+  Object.assign(toast.style, {
+    position: 'fixed', bottom: '20px', left: '50%', transform: 'translateX(-50%)',
+    background: bg || '#89b4fa', color: '#fff', padding: '10px 18px',
+    borderRadius: '10px', fontWeight: '600', fontSize: '14px',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.4)', zIndex: 200, transition: 'opacity 0.4s',
+    maxWidth: '90vw', textAlign: 'center'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; }, 1800);
+  setTimeout(() => toast.remove(), 2300);
+}
+
+/* ================== РАСЧЁТ ================== */
+function openCalc() {
+  calcYear = currentYear; calcMonth = currentMonth;
+  renderCalcModal();
+  document.getElementById('calcModal').classList.add('active');
+}
+function closeCalc() { document.getElementById('calcModal').classList.remove('active'); }
+function calcChangeMonth(delta) {
+  calcMonth += delta;
+  if (calcMonth < 0) { calcMonth = 11; calcYear--; }
+  if (calcMonth > 11) { calcMonth = 0; calcYear++; }
+  renderCalcModal();
+}
+function renderCalcModal() {
+  const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  document.getElementById('calcMonthLabel').textContent = `${monthNames[calcMonth]} ${calcYear}`;
+  const container = document.getElementById('calcTable');
+  container.innerHTML = '';
+  jobs.forEach(job => {
+    if (job.id === 'weekend') return;
+    const mins = getHoursForJob(job.id, calcYear, calcMonth);
+    const shiftsCount = getShiftsCountForJob(job.id, calcYear, calcMonth);
+    const rate = getRate(job.id, calcYear, calcMonth);
+    const money = (mins / 60) * rate;
+    const monthSet = isMonthRateSet(job.id, calcYear, calcMonth);
+    const row = document.createElement('div');
+    row.className = 'calc-row';
+    row.innerHTML = `
+      <div class="calc-row-main">
+        <div class="calc-job-name" style="color:${job.color}">
+          <span class="calc-dot" style="background:${job.color}"></span>
+          ${escapeHtml(job.name)}
+          <span class="calc-shifts">${shiftsCount > 0 ? pluralShifts(shiftsCount) : '—'}</span>
+        </div>
+        <div class="calc-hours">${formatDuration(mins)}</div>
+      </div>
+      <div class="calc-rate-row">
+        <label>₽/час</label>
+        <input type="number" min="0" step="10" value="${rate}" data-job="${job.id}" oninput="onRateInput(this, '${job.id}')">
+        ${monthSet ? `<button class="btn-reset-rate" onclick="resetRate('${job.id}')" title="Сбросить">↺</button>` : ''}
+        <span class="calc-money" data-money="${job.id}">${formatMoney(money)}</span>
+      </div>
+    `;
+    container.appendChild(row);
+  });
+  recalcCalcTotal();
+}
+function recalcCalcTotal() {
+  let totalMins = 0, totalMoney = 0;
+  jobs.forEach(job => {
+    if (job.id === 'weekend') return;
+    const mins = getHoursForJob(job.id, calcYear, calcMonth);
+    const rate = getRate(job.id, calcYear, calcMonth);
+    totalMins += mins; totalMoney += (mins / 60) * rate;
+  });
+  document.getElementById('calcTotalHours').textContent = formatDuration(totalMins);
+  document.getElementById('calcTotalMoney').textContent = formatMoney(totalMoney);
+}
+function onRateInput(input, jobId) {
+  const rate = parseFloat(input.value) || 0;
+  const mk = getMonthKey(calcYear, calcMonth);
+  if (!monthRates[mk]) monthRates[mk] = {};
+  monthRates[mk][jobId] = rate;
+  save();
+  const mins = getHoursForJob(jobId, calcYear, calcMonth);
+  const moneyEl = document.querySelector(`[data-money="${jobId}"]`);
+  if (moneyEl) moneyEl.textContent = formatMoney((mins / 60) * rate);
+  recalcCalcTotal();
+  renderSummary();
+  const row = input.closest('.calc-rate-row');
+  if (row && !row.querySelector('.btn-reset-rate')) {
+    const btn = document.createElement('button');
+    btn.className = 'btn-reset-rate'; btn.title = 'Сбросить';
+    btn.textContent = '↺'; btn.onclick = () => resetRate(jobId);
+    input.insertAdjacentElement('afterend', btn);
+  }
+}
+function resetRate(jobId) {
+  const mk = getMonthKey(calcYear, calcMonth);
+  if (monthRates[mk]) { delete monthRates[mk][jobId]; save(); }
+  renderCalcModal(); renderSummary();
+}
+function copyPrevMonthRates() {
+  let prevY = calcYear, prevM = calcMonth - 1;
+  if (prevM < 0) { prevM = 11; prevY--; }
+  const prevKey = getMonthKey(prevY, prevM);
+  const prevRates = monthRates[prevKey] || {};
+  if (Object.keys(prevRates).length === 0) { showToast('В прошлом месяце нет ставок', '#f9e2af'); return; }
+  const mk = getMonthKey(calcYear, calcMonth);
+  if (!monthRates[mk]) monthRates[mk] = {};
+  let copied = 0;
+  Object.keys(prevRates).forEach(jobId => { monthRates[mk][jobId] = prevRates[jobId]; copied++; });
+  save(); renderCalcModal(); renderSummary();
+  showToast(`↩ Скопировано: ${copied}`, '#89b4fa');
+}
+function saveCalcRates() {
+  const mk = getMonthKey(calcYear, calcMonth);
+  if (!monthRates[mk]) monthRates[mk] = {};
+  jobs.forEach(job => {
+    if (job.id === 'weekend') return;
+    monthRates[mk][job.id] = getRate(job.id, calcYear, calcMonth);
+  });
+  save(); renderCalcModal(); renderSummary();
+  showToast('💾 Ставки сохранены', '#a6e3a1');
+}
+
+/* ================== СПИСОК ЗАМЕТОК ================== */
+function openNotesList() {
+  const list = document.getElementById('notesList');
+  list.innerHTML = '';
+  const monthNames = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const importantNotes = [];
+  const regularNotes = [];
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = dateKey(currentYear, currentMonth, d);
+    if (hasNote(key)) {
+      const n = { day: d, key, text: days[key].note, important: isImportant(key), remindBefore: days[key].remindBefore };
+      if (n.important) importantNotes.push(n);
+      else regularNotes.push(n);
+    }
+  }
+
+  if (importantNotes.length === 0 && regularNotes.length === 0) {
+    list.innerHTML = '<div class="notes-empty">Пока нет заметок за этот месяц</div>';
+  } else {
+    if (importantNotes.length > 0) {
+      const title = document.createElement('div');
+      title.className = 'note-section-title';
+      title.textContent = '⭐ Важные';
+      list.appendChild(title);
+      importantNotes.forEach(n => list.appendChild(createNoteItem(n, monthNames)));
+    }
+    if (regularNotes.length > 0) {
+      const title = document.createElement('div');
+      title.className = 'note-section-title';
+      title.textContent = '📝 Обычные';
+      list.appendChild(title);
+      regularNotes.forEach(n => list.appendChild(createNoteItem(n, monthNames)));
+    }
+  }
+  document.getElementById('notesModal').classList.add('active');
+}
+
+function createNoteItem(n, monthNames) {
+  const item = document.createElement('div');
+  item.className = 'note-item' + (n.important ? ' important' : '');
+  let remindHtml = '';
+  if (n.important && n.remindBefore) {
+    remindHtml = `<div class="note-remind">🔔 ${REMIND_LABELS[n.remindBefore]} до смены · ${formatReminderDate(n.key, n.remindBefore)}</div>`;
+  }
+  item.innerHTML = `
+    <div class="note-date">${n.important ? '⭐' : '📝'} ${n.day} ${monthNames[currentMonth]}</div>
+    <div class="note-text">${escapeHtml(n.text)}</div>
+    ${remindHtml}
+  `;
+  item.addEventListener('click', () => { closeNotesList(); openModal(n.key); });
+  return item;
+}
+
+function closeNotesList() { document.getElementById('notesModal').classList.remove('active'); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+/* ================== ЭКСПОРТ / ИМПОРТ ================== */
+function exportData() {
+  const data = { jobs, days, monthRates, exportedAt: new Date().toISOString(), version: 6 };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `календарь_${new Date().toISOString().slice(0,10)}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast('💾 Данные сохранены', '#a6e3a1');
+}
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!data || typeof data !== 'object') throw new Error('bad');
+      if (Array.isArray(data.jobs) && data.jobs.length) jobs = data.jobs;
+      if (data.days && typeof data.days === 'object') {
+        days = data.days;
+        Object.keys(days).forEach(key => {
+          const d = days[key];
+          if (d && d.jobId !== undefined) {
+            days[key] = {
+              shifts: d.jobId ? [{ jobId: d.jobId, start: d.start || '', end: d.end || '' }] : [],
+              note: d.note || '', important: d.important || false, remindBefore: d.remindBefore || ''
+            };
+          } else if (d) {
+            if (d.important === undefined) d.important = false;
+            if (d.remindBefore === undefined) d.remindBefore = '';
+          }
+        });
+      }
+      if (data.monthRates && typeof data.monthRates === 'object') monthRates = data.monthRates;
+      jobs.forEach(j => {
+        if (j.rate === undefined) j.rate = 0;
+        if (j.defaultStart === undefined) j.defaultStart = j.id === 'guta' ? '08:00' : '';
+        if (j.defaultEnd === undefined) j.defaultEnd = j.id === 'guta' ? '08:00' : '';
+      });
+      firedReminders = [];
+      save(); renderLegend(); renderToolbar(); renderCalendar(); updateModeBanner();
+      showToast('📂 Данные загружены', '#a6e3a1');
+    } catch (err) { showToast('❌ Ошибка файла', '#ef5350'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+/* ================== НАВИГАЦИЯ ================== */
+function changeMonth(delta) {
+  currentMonth += delta;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  renderCalendar();
+}
+function goToday() {
+  const t = new Date();
+  currentYear = t.getFullYear(); currentMonth = t.getMonth();
+  renderCalendar();
+}
+
+/* ================== МОДАЛКА ДНЯ ================== */
+function openModal(key) {
+  editingDateKey = key;
+  const [y, m, d] = key.split('-');
+  document.getElementById('modalTitle').textContent = `День ${d}.${m}.${y}`;
+  const shifts = getShifts(key);
+  editingShifts = shifts.length > 0
+    ? shifts.map(s => ({ jobId: s.jobId || '', start: s.start || '', end: s.end || '' }))
+    : [{ jobId: '', start: '', end: '' }];
+  const info = days[key] || {};
+  document.getElementById('noteInput').value = info.note || '';
+  document.getElementById('importantCheck').checked = !!info.important;
+  document.getElementById('remindBeforeSelect').value = info.remindBefore || '';
+  document.getElementById('remindStyleSelect').value = info.remindStyle || 'modal';
+  onImportantToggle();
+  renderShifts();
+  document.getElementById('modal').classList.add('active');
+}
+
+function onImportantToggle() {
+  const checked = document.getElementById('importantCheck').checked;
+  const box = document.getElementById('importantBox');
+  if (checked) box.classList.add('active');
+  else box.classList.remove('active');
+  updateReminderInfo();
+}
+
+function updateReminderInfo() {
+  const info = document.getElementById('reminderInfo');
+  const val = document.getElementById('remindBeforeSelect').value;
+  if (!editingDateKey || !val) { info.textContent = ''; return; }
+  const t = formatReminderDate(editingDateKey, val);
+  info.textContent = t ? `⏰ Напомнит: ${t}` : '';
+}
+
+function renderShifts() {
+  const container = document.getElementById('shiftsContainer');
+  container.innerHTML = '';
+  editingShifts.forEach((shift, idx) => {
+    const form = document.createElement('div');
+    form.className = 'shift-form';
+    form.innerHTML = `
+      <div class="shift-header">
+        <span>Работа ${idx + 1}</span>
+        ${editingShifts.length > 1 ? `<button class="btn-remove-shift" onclick="removeShift(${idx})">✕</button>` : ''}
+      </div>
+      <select onchange="updateShift(${idx}, 'jobId', this.value)">
+        <option value="">— Не работаю —</option>
+        ${jobs.map(j => `<option value="${j.id}" ${j.id === shift.jobId ? 'selected' : ''}>${escapeHtml(j.name)}</option>`).join('')}
+      </select>
+      <div class="row" style="margin-top:8px">
+        <div><label>Начало</label><input type="time" value="${shift.start || ''}" oninput="updateShift(${idx}, 'start', this.value)"></div>
+        <div><label>Конец</label><input type="time" value="${shift.end || ''}" oninput="updateShift(${idx}, 'end', this.value)"></div>
+      </div>
+    `;
+    container.appendChild(form);
+  });
+  document.getElementById('addShiftBtn').style.display = editingShifts.length >= 2 ? 'none' : 'block';
+  updateDurationPreview();
+}
+function addShift() {
+  if (editingShifts.length >= 2) return;
+  editingShifts.push({ jobId: '', start: '', end: '' });
+  renderShifts();
+}
+function removeShift(idx) {
+  editingShifts.splice(idx, 1);
+  if (editingShifts.length === 0) editingShifts.push({ jobId: '', start: '', end: '' });
+  renderShifts();
+}
+function updateShift(idx, field, value) {
+  if (!editingShifts[idx]) return;
+  editingShifts[idx][field] = value;
+  updateDurationPreview();
+  updateReminderInfo();
+}
+function updateDurationPreview() {
+  let total = 0; const parts = [];
+  for (const s of editingShifts) {
+    if (s.start && s.end) {
+      const d = calcDuration(s.start, s.end);
+      total += d; parts.push(formatDuration(d));
+    }
+  }
+  const el = document.getElementById('durationPreview');
+  if (total > 0) {
+    let label = formatDuration(total);
+    if (total >= 24 * 60) label += ' (сутки)';
+    const detail = parts.length > 1 ? ` (${parts.join(' + ')})` : '';
+    el.textContent = '⏱ Всего: ' + label + detail;
+    el.style.color = '#a6e3a1';
+  } else {
+    el.textContent = 'Укажите время смены';
+    el.style.color = 'var(--text-mute)';
+  }
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  editingDateKey = null; editingShifts = [];
+}
+function saveDay() {
+  if (!editingDateKey) return;
+  const note = document.getElementById('noteInput').value.trim();
+  const important = document.getElementById('importantCheck').checked;
+  const remindBefore = important ? document.getElementById('remindBeforeSelect').value : '';
+  const remindStyle = document.getElementById('remindStyleSelect').value || 'modal';
+  const shifts = editingShifts.filter(s => s.jobId || s.start || s.end).map(s => ({ jobId: s.jobId, start: s.start, end: s.end }));
+
+  clearFiredForDay(editingDateKey);
+
+  if (shifts.length === 0 && !note) {
+    delete days[editingDateKey];
+  } else {
+    days[editingDateKey] = { shifts, note, important, remindBefore, remindStyle };
+  }
+  save(); renderCalendar(); closeModal();
+
+  if (important && remindBefore && note) {
+    showToast(`⭐ Важная заметка · 🔔 ${REMIND_LABELS[remindBefore]}`, '#f38ba8');
+  }
+}
+function deleteDay() {
+  if (!editingDateKey) return;
+  delete days[editingDateKey];
+  clearFiredForDay(editingDateKey);
+  save(); renderCalendar(); closeModal();
+}
+document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+document.getElementById('notesModal').addEventListener('click', (e) => { if (e.target.id === 'notesModal') closeNotesList(); });
+document.getElementById('calcModal').addEventListener('click', (e) => { if (e.target.id === 'calcModal') closeCalc(); });
+document.getElementById('reminderModal').addEventListener('click', (e) => { if (e.target.id === 'reminderModal') closeReminderPopup(); });
+document.getElementById('remindBeforeSelect').addEventListener('change', updateReminderInfo);
+document.getElementById('remindStyleSelect').addEventListener('change', e => {
+  if (e.target.value === 'system' || e.target.value === 'all') requestNotifyPermission();
+});
+document.getElementById('jobStartInput').addEventListener('input', updateJobTimePreview);
+document.getElementById('jobEndInput').addEventListener('input', updateJobTimePreview);
+document.getElementById('timeModal').addEventListener('click', e => { if (e.target.id === 'timeModal') closeJobTime(); });
+
+/* ================== СТАРТ ================== */
+renderLegend();
+renderToolbar();
+renderCalendar();
+updateTodayButton();
+setTimeout(checkReminders, 1000);
+</script>
+</body>
+</html>
